@@ -30,13 +30,6 @@
 
       eachSystem = lib.genAttrs systems;
       eachSystemFromPkgs = f: eachSystem (system: f (import nixpkgs { inherit system; }));
-
-      mkPythonDependencies =
-        pythonPkgs: with pythonPkgs; [
-          sdbus
-        ];
-
-      mkPython = pkgs: pkgs.python3.withPackages mkPythonDependencies;
     in
     {
       packages = eachSystemFromPkgs (pkgs: rec {
@@ -44,7 +37,7 @@
         geoclue2-wrapper = pkgs.stdenv.mkDerivation {
           name = "geoclue2-wrapper";
           src = ./main.py;
-          nativeBuildInputs = [ (mkPython pkgs) ];
+          nativeBuildInputs = [ (pkgs.callPackage ./python.nix { }) ];
 
           phases = [ "buildPhase" ];
 
@@ -67,7 +60,7 @@
               uv
               pyright
             ]
-            ++ [ (mkPython pkgs) ];
+            ++ [ (pkgs.callPackage ./python.nix { }) ];
         };
       });
 
