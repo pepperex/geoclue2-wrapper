@@ -36,14 +36,14 @@
         default = geoclue2-wrapper;
         geoclue2-wrapper = pkgs.stdenv.mkDerivation {
           name = "geoclue2-wrapper";
-          src = ./main.py;
+          src = ./src;
           nativeBuildInputs = [ (pkgs.callPackage ./python.nix { }) ];
 
           phases = [ "buildPhase" ];
 
           buildPhase = ''
             mkdir -p $out/bin
-            cp $src $out/bin/geoclue2-wrapper
+            cp $src/main.py $out/bin/geoclue2-wrapper
             patchShebangs $out/bin/geoclue2-wrapper
             chmod +x $out/bin/geoclue2-wrapper
           '';
