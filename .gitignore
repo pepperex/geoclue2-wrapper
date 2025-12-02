@@ -1,0 +1,3 @@
+.direnv/
+.ruff-cache/
+result/
