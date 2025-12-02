@@ -37,6 +37,10 @@
         geoclue2-wrapper = pkgs.callPackage ./derivation.nix { };
       });
 
+      overlays.default = final: prev: {
+        geoclue2-wrapper = prev.callPackage ./derivation.nix { };
+      };
+
       devShells = eachSystemFromPkgs (pkgs: {
         default = pkgs.mkShell {
           packages =
